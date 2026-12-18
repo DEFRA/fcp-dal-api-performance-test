@@ -2,6 +2,7 @@
 
 A JMeter based Consolidated View test runner for the CDP Platform.
 
+- [Code quality checks](#code-quality-checks)
 - [Licence](#licence)
   - [About the licence](#about-the-licence)
 
@@ -167,6 +168,13 @@ npm run setup:husky
 ```
 
 Use synthetic identifiers only: CRNs from `9000000000` to `9999999999` and SBIs from `800000000` to `899999999`. If a flagged number isn't a CRN or SBI, such as a timestamp, add `sfd-id-check: allow` in a comment on the same line, or list it in `.sfd-id-check-allow`. See the [`sfd-id-check` README](https://github.com/DEFRA/fcp-sfd-core/tree/main/scripts/check-synthetic-ids) for details.
+
+## Code quality checks
+
+After installing the development dependencies, run `npm run check` locally before opening a pull
+request. CI runs the same code quality checks.
+
+Install dependencies in both the root and `defraid` packages before running the checks.
 
 ## Licence
 
