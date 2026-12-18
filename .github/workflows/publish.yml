@@ -23,6 +23,25 @@ jobs:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            defraid/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Install defraid dependencies
+        working-directory: defraid
+        run: npm ci --ignore-scripts
+
+      - name: Code quality checks
+        run: npm run check
+
       - name: Build the test suite
         uses: DEFRA/cdp-build-action/build-test@e48f64a5c90fe53773bce0bd5d8195fbd19aae95 # v1.7.0
         with:
