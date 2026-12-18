@@ -9,7 +9,8 @@
     "lint": "eslint . && npm run format:check",
     "lint:fix": "eslint . --fix && npm run format",
     "format": "prettier --log-level warn --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm --prefix defraid run knip"
   },
   "license": "OGL-UK-3.0",
   "devDependencies": {
