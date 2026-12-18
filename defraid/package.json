@@ -4,7 +4,8 @@
   "description": "",
   "main": "get-defraid-token.js",
   "scripts": {
-    "test": "vitest run"
+    "test": "vitest run",
+    "knip": "knip --treat-config-hints-as-errors"
   },
   "keywords": [],
   "author": "",
@@ -15,6 +16,7 @@
     "uuid": "14.0.3"
   },
   "devDependencies": {
+    "knip": "6.55.0",
     "vitest": "5.1.2"
   }
 }
