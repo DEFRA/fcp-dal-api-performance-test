@@ -26,17 +26,17 @@ If no token can be retrieved, `entrypoint.sh` exits with code `2` before JMeter 
 
 The script is configured with environment variables. With `DEFRA_ID_PROVIDER=stub`, `entrypoint.sh` sets defaults for each, and any of them can be overridden. With `b2c` there are no defaults and all of them except `DEFRA_ID_RELATIONSHIP_ID` must be set:
 
-| Variable | Default in `entrypoint.sh` (stub only) |
-| --- | --- |
-| `DEFRA_ID_PROVIDER` | `stub` |
-| `DEFRA_ID_WELL_KNOWN_URL` | `https://fcp-defra-id-stub.${ENVIRONMENT}.cdp-int.defra.cloud/idphub/b2c/b2c_1a_cui_cpdev_signupsigninsfi/.well-known/openid-configuration` |
-| `DEFRA_ID_CRN` | `9100010101` |
-| `DEFRA_ID_PASSWORD` | `stub` |
-| `DEFRA_ID_CLIENT_ID` | `fcp-dal-api-perf-test` |
-| `DEFRA_ID_CLIENT_SECRET` | `stub` |
-| `DEFRA_ID_SERVICE_ID` | `fcp-dal-api-perf-test` |
-| `DEFRA_ID_REDIRECT_URL` | `https://fcp-dal-upstream-mock.${ENVIRONMENT}.cdp-int.defra.cloud/auth/sign-in-oidc` |
-| `DEFRA_ID_RELATIONSHIP_ID` | `5900001` (the organisation to sign in as; optional when the CRN has only one) |
+| Variable                   | Default in `entrypoint.sh` (stub only)                                                                                                      |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DEFRA_ID_PROVIDER`        | `stub`                                                                                                                                      |
+| `DEFRA_ID_WELL_KNOWN_URL`  | `https://fcp-defra-id-stub.${ENVIRONMENT}.cdp-int.defra.cloud/idphub/b2c/b2c_1a_cui_cpdev_signupsigninsfi/.well-known/openid-configuration` |
+| `DEFRA_ID_CRN`             | `9100010101`                                                                                                                                |
+| `DEFRA_ID_PASSWORD`        | `stub`                                                                                                                                      |
+| `DEFRA_ID_CLIENT_ID`       | `fcp-dal-api-perf-test`                                                                                                                     |
+| `DEFRA_ID_CLIENT_SECRET`   | `stub`                                                                                                                                      |
+| `DEFRA_ID_SERVICE_ID`      | `fcp-dal-api-perf-test`                                                                                                                     |
+| `DEFRA_ID_REDIRECT_URL`    | `https://fcp-dal-upstream-mock.${ENVIRONMENT}.cdp-int.defra.cloud/auth/sign-in-oidc`                                                        |
+| `DEFRA_ID_RELATIONSHIP_ID` | `5900001` (the organisation to sign in as; optional when the CRN has only one)                                                              |
 
 The CDP-hosted stubs can only be reached from inside CDP.
 
@@ -59,12 +59,14 @@ Validation for each of the test calls is currently quite simple. Each call is su
 ### Load profiling
 
 JMeter offers a number of ways to model the load placed on the system under test:
+
 1. We have used a "Constant Throughput timer" which restricts the load to a value set in one of the CSV files and set as the environment variable "xxx-rrpm" (where xxx is the test name).
 2. In the main ThreadGroup of the test, we have set each thread to have a time limit of 10 minutes. Each thread created will repeat until this time limit is reached.
 
 ### CSV files and data
 
 We make use of four CSV files in the tests which are read at the start of the test using two "CSV Data Set Config" JMeter items.
+
 1. `jmeter.config.testparameters.csv` - this stores the aforementioned `requestratepm` (request rate per minute for the test) as well as `testrampupseconds`, `testnumberofthreads` and `requestratepm`
 2. `jmeter.config.testdata.csv` - this stores individual test data that is needed to make the tests run correctly (e.g. SBI and CRN numbers).
 3. `jmeter.config.pairedtestdata.csv` - this stores test data where each row of data needs to align to a particular organisation and person. If there is no association between the data in a given row, errors may be seen in the tests.
@@ -82,17 +84,17 @@ Each variable holds one CSV, header row included, with rows separated by `;` bec
 PERF_DATA_INTERNAL_TESTDATA=crn,sbi;9000000001,800000001;9000000002,800000002
 ```
 
-| Variable | File |
-| --- | --- |
-| `PERF_DATA_INTERNAL_TESTDATA` | `jmeter.config.internalcalls.testdata.csv` |
-| `PERF_DATA_INTERNAL_PAIREDTESTDATA` | `jmeter.config.internalcalls.pairedtestdata.csv` |
-| `PERF_DATA_INTERNAL_LANDDATA` | `jmeter.config.internalcalls.landdata.csv` |
+| Variable                              | File                                               |
+| ------------------------------------- | -------------------------------------------------- |
+| `PERF_DATA_INTERNAL_TESTDATA`         | `jmeter.config.internalcalls.testdata.csv`         |
+| `PERF_DATA_INTERNAL_PAIREDTESTDATA`   | `jmeter.config.internalcalls.pairedtestdata.csv`   |
+| `PERF_DATA_INTERNAL_LANDDATA`         | `jmeter.config.internalcalls.landdata.csv`         |
 | `PERF_DATA_INTERNAL_LOCKABLETESTDATA` | `jmeter.config.internalcalls.lockabletestdata.csv` |
-| `PERF_DATA_EXTERNAL_TESTDATA` | `jmeter.config.externalcalls.testdata.csv` |
-| `PERF_DATA_EXTERNAL_PAIREDTESTDATA` | `jmeter.config.externalcalls.pairedtestdata.csv` |
-| `PERF_DATA_EXTERNAL_LANDDATA` | `jmeter.config.externalcalls.landdata.csv` |
+| `PERF_DATA_EXTERNAL_TESTDATA`         | `jmeter.config.externalcalls.testdata.csv`         |
+| `PERF_DATA_EXTERNAL_PAIREDTESTDATA`   | `jmeter.config.externalcalls.pairedtestdata.csv`   |
+| `PERF_DATA_EXTERNAL_LANDDATA`         | `jmeter.config.externalcalls.landdata.csv`         |
 | `PERF_DATA_EXTERNAL_LOCKABLETESTDATA` | `jmeter.config.externalcalls.lockabletestdata.csv` |
-| `PERF_DATA_BANK` | `jmeter.config.banktestdata.csv` |
+| `PERF_DATA_BANK`                      | `jmeter.config.banktestdata.csv`                   |
 
 To build the values, put all 9 CSVs in a folder outside this repo and run the script below. It writes one file per secret to the output folder, which must also be outside this repo. Each file is named after its secret and holds only the value, so on a Mac `pbcopy < PERF_DATA_BANK` copies it ready to paste. Delete the folder when you have finished.
 
@@ -117,16 +119,21 @@ The CDP Platform runs test suites in much the same way it runs any other service
 LocalStack stands in for S3, where the test results are published. The tests themselves still run against the CDP environment selected by `ENVIRONMENT`.
 
 ### Start LocalStack
+
 ```
 docker run --rm -d -p 4566:4566 --name localstack localstack/localstack
 ```
+
 LocalStack is ready when `curl http://localhost:4566/_localstack/health` shows `s3` as `available` or `running`. To stop it, run `docker stop localstack`.
 
 ### Build a new Docker image
+
 ```
 docker build . -t my-performance-tests
 ```
+
 ### Create a Localstack bucket
+
 ```
 aws --endpoint-url=http://localhost:4566 s3 mb s3://my-bucket
 ```
