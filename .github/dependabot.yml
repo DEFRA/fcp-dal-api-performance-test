@@ -16,7 +16,6 @@ updates:
           - '@stylistic/*'
           - '@typescript-eslint/*'
           - '@vitest/eslint-plugin'
-          - 'dependency-cruiser'
           - 'eslint'
           - 'eslint-*'
           - 'globals'

@@ -39,6 +39,15 @@ jobs:
         working-directory: defraid
         run: npm ci --ignore-scripts
 
+      - name: Audit dependencies
+        continue-on-error: true
+        run: npm audit --include=dev --audit-level=low
+
+      - name: Audit defraid dependencies
+        continue-on-error: true
+        working-directory: defraid
+        run: npm audit --include=dev --audit-level=low
+
       - name: Code quality checks
         run: npm run check
 

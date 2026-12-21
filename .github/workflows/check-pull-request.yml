@@ -47,5 +47,20 @@ jobs:
         working-directory: defraid
         run: npm ci --ignore-scripts
 
+      - name: Audit dependencies
+        continue-on-error: true
+        run: npm audit --include=dev --audit-level=low
+
+      - name: Audit defraid dependencies
+        continue-on-error: true
+        working-directory: defraid
+        run: npm audit --include=dev --audit-level=low
+
+      - name: Dependency Review
+        uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4
+        with:
+          fail-on-severity: low
+          fail-on-scopes: runtime, development, unknown
+
       - name: Code quality checks
         run: npm run check
