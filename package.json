@@ -5,11 +5,20 @@
   "description": "Dev tooling for the FCP DAL API performance tests. Not used by the test image.",
   "scripts": {
     "check:synthetic-ids": "sfd-id-check --staged",
-    "setup:husky": "node -e \"try { (await import('husky')).default() } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e }\" --input-type module"
+    "setup:husky": "node -e \"try { (await import('husky')).default() } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e }\" --input-type module",
+    "lint": "eslint . && npm run format:check",
+    "lint:fix": "eslint . --fix && npm run format",
+    "format": "prettier --log-level warn --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm --prefix defraid run knip"
   },
   "license": "OGL-UK-3.0",
   "devDependencies": {
+    "@vitest/eslint-plugin": "1.6.28",
+    "eslint": "10.16.0",
     "fcp-sfd-core": "github:DEFRA/fcp-sfd-core#95f58ade56b2d0dd0f15bdcba6a5f37a54bcc939",
-    "husky": "9.1.7"
+    "husky": "9.1.7",
+    "neostandard": "0.14.2",
+    "prettier": "3.10.2"
   }
 }

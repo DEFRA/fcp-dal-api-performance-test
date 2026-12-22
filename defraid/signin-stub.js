@@ -49,7 +49,7 @@ const pickerOrganisations = (html) =>
  */
 const describeStoppedPage = (page) => {
   const html = String(page.data)
-  if (/name="sbi"/.test(html)) {
+  if (/name="(?:sbi|organisationId)"/.test(html)) {
     return (
       'The stub is asking which business to use - set DEFRA_ID_RELATIONSHIP_ID to one of the ' +
       `organisation ids for this CRN. Offered: ${pickerOrganisations(html).join('; ') || 'unknown'}`

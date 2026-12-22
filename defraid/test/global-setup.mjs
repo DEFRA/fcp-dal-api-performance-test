@@ -6,7 +6,8 @@ import { existsSync } from 'node:fs'
 import { setTimeout as sleep } from 'node:timers/promises'
 
 const STUB_PORT = process.env.STUB_PORT ?? '3007'
-const STUB_IMAGE = process.env.STUB_IMAGE ?? 'defradigital/fcp-defra-id-stub'
+const STUB_IMAGE = process.env.STUB_IMAGE ??
+  'defradigital/fcp-defra-id-stub@sha256:798c188a7233ede2aee2110cda4b9792517d4e97cc542189d5862ebd3981f789'
 
 // docker is run from a fixed location rather than looked up on PATH; set DOCKER_BIN if it lives elsewhere
 const DOCKER_LOCATIONS = ['/usr/local/bin/docker', '/opt/homebrew/bin/docker', '/usr/bin/docker']
