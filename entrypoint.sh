@@ -30,11 +30,13 @@ if [ "${USE_SECRET_PERF_DATA}" = "true" ] ; then
     PERF_DATA_INTERNAL_PAIREDTESTDATA:internalcalls.pairedtestdata
     PERF_DATA_INTERNAL_LANDDATA:internalcalls.landdata
     PERF_DATA_INTERNAL_LOCKABLETESTDATA:internalcalls.lockabletestdata
+    PERF_DATA_INTERNAL_REMOVEABLETESTDATA:internalcalls.removeabletestdata
     PERF_DATA_EXTERNAL_TESTDATA:externalcalls.testdata
     PERF_DATA_EXTERNAL_PAIREDTESTDATA:externalcalls.pairedtestdata
     PERF_DATA_EXTERNAL_LANDDATA:externalcalls.landdata
     PERF_DATA_EXTERNAL_LOCKABLETESTDATA:externalcalls.lockabletestdata
     PERF_DATA_EXTERNAL_REMOVEABLETESTDATA:externalcalls.removeabletestdata
+    PERF_DATA_INTERNAL_EXISTINGCUSTOMERDATA:internalcalls.existingcustomerdata
     PERF_DATA_BANK:banktestdata
   "
 
@@ -127,16 +129,13 @@ internal_land_data_file_path="${data_dir}/jmeter.config.internalcalls.landdata.c
 internal_lock_data_file_path="${data_dir}/jmeter.config.internalcalls.lockabletestdata.csv"
 internal_removeable_data_file_path="${data_dir}/jmeter.config.internalcalls.removeabletestdata.csv"
 internal_existing_customer_data_file_path="${data_dir}/jmeter.config.internalcalls.existingcustomerdata.csv"
-
 external_test_data_file_path="${data_dir}/jmeter.config.externalcalls.testdata.csv"
 external_test_paireddata_file_path="${data_dir}/jmeter.config.externalcalls.pairedtestdata.csv"
 external_land_data_file_path="${data_dir}/jmeter.config.externalcalls.landdata.csv"
 external_lock_data_file_path="${data_dir}/jmeter.config.externalcalls.lockabletestdata.csv"
 external_removeable_data_file_path="${data_dir}/jmeter.config.externalcalls.removeabletestdata.csv"
-
 internal_test_model_file_path="${data_dir}/jmeter.config.internalcalls.testmodel.csv"
 external_test_model_file_path="${data_dir}/jmeter.config.externalcalls.testmodel.csv"
-
 bank_data_file_path="${data_dir}/jmeter.config.banktestdata.csv"
 
 # Run the test suite
