@@ -22,6 +22,9 @@ perf_data_vars="
   PERF_DATA_EXTERNAL_PAIREDTESTDATA:externalcalls.pairedtestdata
   PERF_DATA_EXTERNAL_LANDDATA:externalcalls.landdata
   PERF_DATA_EXTERNAL_LOCKABLETESTDATA:externalcalls.lockabletestdata
+  PERF_DATA_INTERNAL_REMOVEABLETESTDATA:internalcalls.removeabletestdata
+  PERF_DATA_EXTERNAL_REMOVEABLETESTDATA:externalcalls.removeabletestdata
+  PERF_DATA_INTERNAL_EXISTINGCUSTOMERDATA:internalcalls.existingcustomerdata
   PERF_DATA_BANK:banktestdata
 "
 
