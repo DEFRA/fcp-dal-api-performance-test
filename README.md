@@ -85,20 +85,20 @@ Each variable holds one CSV, header row included, with rows separated by `;` bec
 PERF_DATA_INTERNAL_TESTDATA=crn,sbi;9000000001,800000001;9000000002,800000002
 ```
 
-| Variable                              | File                                               |
-| ------------------------------------- | -------------------------------------------------- |
-| `PERF_DATA_INTERNAL_TESTDATA`         | `jmeter.config.internalcalls.testdata.csv`         |
-| `PERF_DATA_INTERNAL_PAIREDTESTDATA`   | `jmeter.config.internalcalls.pairedtestdata.csv`   |
-| `PERF_DATA_INTERNAL_LANDDATA`         | `jmeter.config.internalcalls.landdata.csv`         |
-| `PERF_DATA_INTERNAL_LOCKABLETESTDATA` | `jmeter.config.internalcalls.lockabletestdata.csv` |
-| `PERF_DATA_EXTERNAL_TESTDATA`         | `jmeter.config.externalcalls.testdata.csv`         |
-| `PERF_DATA_EXTERNAL_PAIREDTESTDATA`   | `jmeter.config.externalcalls.pairedtestdata.csv`   |
-| `PERF_DATA_EXTERNAL_LANDDATA`         | `jmeter.config.externalcalls.landdata.csv`         |
-| `PERF_DATA_EXTERNAL_LOCKABLETESTDATA` | `jmeter.config.externalcalls.lockabletestdata.csv` |
-| `PERF_DATA_INTERNAL_REMOVEABLETESTDATA` | `jmeter.config.internalcalls.removeabletestdata` |
-| `PERF_DATA_EXTERNAL_REMOVEABLETESTDATA` | `jmeter.config.externalcalls.removeabletestdata` |
+| Variable                                   | File                                               |
+| ------------------------------------------ | -------------------------------------------------- |
+| `PERF_DATA_INTERNAL_TESTDATA`              | `jmeter.config.internalcalls.testdata.csv`         |
+| `PERF_DATA_INTERNAL_PAIREDTESTDATA`        | `jmeter.config.internalcalls.pairedtestdata.csv`   |
+| `PERF_DATA_INTERNAL_LANDDATA`              | `jmeter.config.internalcalls.landdata.csv`         |
+| `PERF_DATA_INTERNAL_LOCKABLETESTDATA`      | `jmeter.config.internalcalls.lockabletestdata.csv` |
+| `PERF_DATA_EXTERNAL_TESTDATA`              | `jmeter.config.externalcalls.testdata.csv`         |
+| `PERF_DATA_EXTERNAL_PAIREDTESTDATA`        | `jmeter.config.externalcalls.pairedtestdata.csv`   |
+| `PERF_DATA_EXTERNAL_LANDDATA`              | `jmeter.config.externalcalls.landdata.csv`         |
+| `PERF_DATA_EXTERNAL_LOCKABLETESTDATA`      | `jmeter.config.externalcalls.lockabletestdata.csv` |
+| `PERF_DATA_INTERNAL_REMOVEABLETESTDATA`    | `jmeter.config.internalcalls.removeabletestdata`   |
+| `PERF_DATA_EXTERNAL_REMOVEABLETESTDATA`    | `jmeter.config.externalcalls.removeabletestdata`   |
 | `PERF_DATA_INTERNAL_EXISTINGCUSTOMERDATA:` | `jmeter.config.internalcalls.existingcustomerdata` |
-| `PERF_DATA_BANK`                      | `jmeter.config.banktestdata.csv`                   |
+| `PERF_DATA_BANK`                           | `jmeter.config.banktestdata.csv`                   |
 
 To build the values, put all 12 CSVs in a folder outside this repo and run the script below. It writes one file per secret to the output folder, which must also be outside this repo. Each file is named after its secret and holds only the value, so on a Mac `pbcopy < PERF_DATA_BANK` copies it ready to paste. Delete the folder when you have finished.
 
