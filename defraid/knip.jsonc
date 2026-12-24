@@ -1,0 +1,4 @@
+{
+  // Additional runtime or developer entry points.
+  "entry": ["signin-b2c.js", "signin-stub.js"]
+}
